@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Official Brand Color Tokens — Healing Technology (60% Light Neutral / 25% Healing Blue / 15% Deep Tech Blue) */
+  --color-healing-blue: #DCEEFF;
+  --color-pastel-blue: #BFDFFF;
+  --color-tech-blue: #1F4E79;
+  --color-deep-navy: #16324F;
+  --color-cloud-white: #F5F9FC;
+  --color-pure-white: #FFFFFF;
+
+  /* Harmonized Semantic Text & Surface Tokens (WCAG AA/AAA Contrast Verified) */
+  --color-ink-primary: #16324F;
+  --color-ink-secondary: #33506D;
+  --color-ink-muted: #4C6A87;
+  --color-border-soft: #D3E6F8;
+  --color-tech-blue-hover: #183E61;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-padding-top: 6.25rem;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cloud-white);
+    color: var(--color-deep-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessible keyboard focus indicator across all interactive elements */
+  :focus-visible {
+    outline: 3px solid var(--color-tech-blue);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* ============================================================================
+   WARM TACTILE 3D & QUIET LUXURY DESIGN SYSTEM (V1.1)
+   Matte Porcelain + Frosted Sea-Glass + Specular Rim Lighting
+   ============================================================================ */
+
+/* Atmospheric layered porcelain-sky canvas */
+.healing-canvas-bg {
+  background-color: #F5F9FC;
+  background-image:
+    radial-gradient(ellipse 68% 54% at 14% 10%, rgba(220, 238, 255, 0.92) 0%, rgba(245, 249, 252, 0) 70%),
+    radial-gradient(ellipse 58% 48% at 86% 16%, rgba(191, 223, 255, 0.65) 0%, rgba(245, 249, 252, 0) 74%),
+    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 249, 252, 0.2) 70%);
+}
+
+/* Frosted Floating Pill Capsule (Navbar & Floating Controls) */
+.luxury-pill-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(247, 251, 255, 0.86) 100%
+  );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(191, 223, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(220, 238, 255, 0.65),
+    0 4px 12px -2px rgba(22, 50, 79, 0.05),
+    0 18px 38px -10px rgba(31, 78, 121, 0.11);
+}
+
+/* 3D Beveled Matte Porcelain Card */
+.porcelain-3d-card {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F9FCFF 62%, #F2F8FE 100%);
+  border: 1px solid rgba(191, 223, 255, 0.8);
+  box-shadow:
+    /* Top specular light rim */
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    /* Subtle bottom porcelain thickness bevel */
+    inset 0 -2.5px 0 0 rgba(191, 223, 255, 0.5),
+    /* 3-tier physical ambient + directional shadow */
+    0 2px 4px rgba(22, 50, 79, 0.03),
+    0 10px 24px -6px rgba(31, 78, 121, 0.07),
+    0 24px 48px -16px rgba(22, 50, 79, 0.09);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.porcelain-3d-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(154, 204, 255, 0.95);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -3px 0 0 rgba(173, 214, 255, 0.65),
+    0 6px 12px -2px rgba(22, 50, 79, 0.05),
+    0 20px 36px -10px rgba(31, 78, 121, 0.12),
+    0 34px 64px -18px rgba(22, 50, 79, 0.14);
+}
+
+/* Deep Hero / Showcase 3D Stage Card */
+.elevated-3d-stage {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F7FBFF 55%, #ECF5FF 100%);
+  border: 1px solid rgba(191, 223, 255, 0.92);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -3px 0 0 rgba(191, 223, 255, 0.6),
+    0 6px 14px rgba(22, 50, 79, 0.05),
+    0 24px 52px -12px rgba(31, 78, 121, 0.15),
+    0 42px 84px -24px rgba(22, 50, 79, 0.16);
+}
+
+/* Legacy utility aliases upgraded smoothly */
+.soft-card-shadow {
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 0 rgba(211, 230, 248, 0.55),
+    0 2px 5px rgba(22, 50, 79, 0.03),
+    0 14px 32px -8px rgba(31, 78, 121, 0.08);
+}
+
+.elevated-card-shadow {
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -2.5px 0 0 rgba(191, 223, 255, 0.55),
+    0 4px 10px rgba(22, 50, 79, 0.05),
+    0 26px 56px -14px rgba(22, 50, 79, 0.14);
+}
+
+/* 3D Sculpted Icon Jewel Container (Frosted Clay / Ceramic Gem) */
+.icon-jewel-3d {
+  background: linear-gradient(145deg, #F2F9FF 0%, #DCEEFF 65%, #C9E4FF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 4px rgba(31, 78, 121, 0.12),
+    0 6px 14px -3px rgba(31, 78, 121, 0.14),
+    0 2px 4px rgba(22, 50, 79, 0.05);
+}
+
+/* Primary 3D Tactile Capsule Button (Sapphire Tech Blue with specular dome & physical press) */
+.btn-tactile-primary {
+  background: linear-gradient(180deg, #275E91 0%, #1F4E79 52%, #183E62 100%);
+  color: #FFFFFF;
+  border: 1px solid #163A5C;
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -2px 0 rgba(12, 30, 48, 0.35),
+    0 4px 10px -1px rgba(31, 78, 121, 0.28),
+    0 12px 24px -6px rgba(22, 50, 79, 0.26);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.btn-tactile-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.44),
+    inset 0 -2px 0 rgba(12, 30, 48, 0.38),
+    0 8px 18px -2px rgba(31, 78, 121, 0.34),
+    0 18px 32px -8px rgba(22, 50, 79, 0.3);
+}
+
+.btn-tactile-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(12, 30, 48, 0.35),
+    0 2px 6px rgba(22, 50, 79, 0.2);
+}
+
+/* Secondary 3D Tactile Porcelain Button */
+.btn-tactile-secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FF 100%);
+  color: #16324F;
+  border: 1px solid #BFDFFF;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(191, 223, 255, 0.55),
+    0 3px 8px -2px rgba(31, 78, 121, 0.1);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.btn-tactile-secondary:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6F3FF 100%);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(173, 214, 255, 0.7),
+    0 8px 18px -4px rgba(31, 78, 121, 0.14);
+}
+
+.btn-tactile-secondary:active {
+  transform: translateY(1px);
+}
+
+/* 3D Recessed Porcelain Input Well */
+.input-porcelain-well {
+  background: linear-gradient(180deg, #F4F9FE 0%, #FAFCFF 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(22, 50, 79, 0.045),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.input-porcelain-well:focus {
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 1px 2px rgba(22, 50, 79, 0.02),
+    0 0 0 4px rgba(191, 223, 255, 0.55);
+}
+
+/* Gentle levitation animation for 3D floating gems */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6.4s ease-in-out 1.4s infinite;
+}
+
+/* Respect user Reduced Motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
