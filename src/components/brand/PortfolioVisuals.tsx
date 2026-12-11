@@ -1,8 +1,20 @@
 import React, { useState } from 'react';
-import { Check, FileText, MoveHorizontal, Play, Presentation, Sparkles, Table2 } from 'lucide-react';
+import {
+  Check,
+  Clapperboard,
+  FileText,
+  Globe,
+  ImagePlus,
+  MoveHorizontal,
+  Play,
+  Presentation,
+  Sparkles,
+  Table2,
+  Users,
+} from 'lucide-react';
 import type { PortfolioItem } from '../../data/portfolioData';
 
-type ComparisonMode = 'doc' | 'slide' | 'excel';
+type ComparisonMode = 'photo' | 'video' | 'website' | 'doc' | 'slide' | 'excel';
 
 const COMPARISON_MODES: Array<{
   id: ComparisonMode;
@@ -11,15 +23,33 @@ const COMPARISON_MODES: Array<{
   Icon: React.FC<{ className?: string }>;
 }> = [
   {
+    id: 'photo',
+    label: 'Tạo & Ghép Ảnh',
+    caption: 'Từ ảnh chụp điện thoại tối & nền rối sang ấn phẩm Poster / Menu sáng trong, bố cục sang trọng.',
+    Icon: ImagePlus,
+  },
+  {
+    id: 'video',
+    label: 'Tạo & Dựng Video',
+    caption: 'Từ hàng chục file quay thô rời rạc sang video dựng hoàn chỉnh có chỉnh màu, nhạc & phụ đề nổi bật.',
+    Icon: Clapperboard,
+  },
+  {
+    id: 'website',
+    label: 'Build Website',
+    caption: 'Từ tin nhắn tư vấn lẻ tẻ dễ trôi đơn sang Website hiện đại chuẩn di động, nhận yêu cầu 24/7.',
+    Icon: Globe,
+  },
+  {
     id: 'doc',
-    label: 'Word & Báo cáo',
-    caption: 'Từ bản nháp nhảy dòng, gõ chấm mục lục thủ công sang tài liệu chuẩn khổ in A4.',
+    label: 'Word & PDF',
+    caption: 'Từ bản nháp nhảy dòng, chấm mục lục gõ tay sang tài liệu chuẩn bố cục khổ in A4.',
     Icon: FileText,
   },
   {
     id: 'slide',
     label: 'Slide Thuyết trình',
-    caption: 'Từ trang chữ dày đặc khó theo dõi sang bố cục 3 trọng tâm sáng thoáng, có điểm nhấn.',
+    caption: 'Từ trang chữ 11pt dày đặc sang bố cục 3 trọng tâm sáng thoáng, dễ theo dõi.',
     Icon: Presentation,
   },
   {
@@ -31,32 +61,31 @@ const COMPARISON_MODES: Array<{
 ];
 
 /**
- * Thanh kéo so sánh Trước & Sau 3 chủ đề chất liệu 3D Porcelain (Chuột, Cảm ứng & Phím mũi tên WCAG 2.2 AA).
+ * Thanh kéo so sánh Trước & Sau 6 chủ đề toàn diện (Ảnh, Video, Website, Word, Slide, Excel).
  */
 export const InteractiveBeforeAfterDemo: React.FC = () => {
-  const [splitPercent, setSplitPercent] = useState<number>(50);
-  const [mode, setMode] = useState<ComparisonMode>('doc');
+  const [splitPercent, setSplitPercent] = useState<number>(48);
+  const [mode, setMode] = useState<ComparisonMode>('photo');
 
   const currentModeInfo = COMPARISON_MODES.find((m) => m.id === mode) ?? COMPARISON_MODES[0];
 
   return (
     <div className="elevated-3d-stage rounded-[2.25rem] p-5 sm:p-8">
-      <div className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DCEEFF] lg:flex-row lg:items-center">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDFFF] bg-[#EDF6FF] px-3 py-1 text-xs font-bold text-[#1F4E79] shadow-[inset_0_1px_0_#FFFFFF]">
-            Trải nghiệm trực quan Trước & Sau
-          </span>
-          <h3 className="mt-2.5 text-lg sm:text-xl font-extrabold text-[#16324F]">
-            Kéo thanh trượt để cảm nhận sự khác biệt khi qua tay Trạm
+      <div className="flex flex-col justify-between gap-4 pb-5 border-b border-[#DCEEFF]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-lg sm:text-xl font-extrabold text-[#16324F]">
+            Kéo thanh trượt xem sự thay đổi Trước & Sau ở từng mảng việc
           </h3>
-          <p className="mt-1 text-xs sm:text-sm text-[#33506D]">{currentModeInfo.caption}</p>
+          <span className="rounded-full bg-[#EDF6FF] px-3 py-1 text-xs font-bold text-[#1F4E79] border border-[#BFDFFF]">
+            6 mảng tiêu biểu • Hỗ trợ kéo chuột & chạm
+          </span>
         </div>
 
-        {/* Bộ chuyển đổi 3 chủ đề Trước & Sau */}
+        {/* Bộ chuyển đổi 6 mảng công việc */}
         <div
           role="tablist"
-          aria-label="Chọn loại sản phẩm để xem so sánh Trước và Sau"
-          className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-[#F5F9FC] p-1.5 border border-[#DCEEFF] shadow-[inset_0_1px_2px_rgba(22,50,79,0.05)]"
+          aria-label="Chọn mảng công việc để xem so sánh Trước và Sau"
+          className="flex flex-wrap gap-1.5"
         >
           {COMPARISON_MODES.map((item) => {
             const isSelected = item.id === mode;
@@ -68,10 +97,10 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setMode(item.id)}
-                className={`cursor-pointer inline-flex min-h-9.5 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+                className={`cursor-pointer inline-flex min-h-9.5 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                   isSelected
                     ? 'btn-tactile-primary text-white'
-                    : 'text-[#33506D] hover:bg-white/80 hover:text-[#16324F]'
+                    : 'bg-[#F4F9FE] text-[#33506D] border border-[#DCEEFF] hover:bg-[#DCEEFF]/60 hover:text-[#16324F]'
                 }`}
               >
                 <IconComp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -80,16 +109,171 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
             );
           })}
         </div>
+
+        <p className="text-xs sm:text-sm text-[#33506D]">{currentModeInfo.caption}</p>
       </div>
 
-      {/* Khung sân khấu so sánh 3D Recessed Frame */}
-      <div className="relative mt-5 h-68 sm:h-76 w-full overflow-hidden rounded-2xl border border-[#BFDFFF] select-none bg-[#F5F9FC] shadow-[inset_0_2px_6px_rgba(22,50,79,0.06)]">
-        {/* ================= LỚP SAU (BÊN PHẢI): BẢN ĐÃ QUA TAY TRẠM ================= */}
+      {/* Khung sân khấu so sánh 3D */}
+      <div className="relative mt-5 h-70 sm:h-78 w-full overflow-hidden rounded-2xl border border-[#BFDFFF] select-none bg-[#F5F9FC] shadow-[inset_0_2px_6px_rgba(22,50,79,0.06)]">
+        {/* ================= LỚP SAU (BÊN PHẢI): KẾT QUẢ KHI QUA TAY TRẠM ================= */}
+        {mode === 'photo' ? (
+          <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-br from-[#FFFDF9] via-[#F2F8FF] to-[#DCEEFF]/75 p-4 sm:p-6">
+            <div className="flex items-center justify-between border-b border-[#BFDFFF]/70 pb-2.5">
+              <span className="text-xs sm:text-sm font-extrabold text-[#16324F]">
+                 ẤN PHẨM POSTER & ẢNH SẢN PHẨM HOÀN THIỆN
+              </span>
+              <span className="rounded-full bg-[#E8F7F2] px-3 py-0.5 text-[11px] font-bold text-[#0F6A53] border border-[#B5E4D5]">
+                SAU • Sáng trong & Bố cục sang
+              </span>
+            </div>
+
+            <div className="my-auto grid grid-cols-12 items-center gap-4 py-1">
+              <div className="col-span-7 rounded-2xl bg-white p-4 border border-[#DCEEFF] shadow-sm">
+                <span className="rounded-full bg-[#FFF4DF] px-2.5 py-0.5 text-[10px] font-bold text-[#9A6520]">
+                  Bộ sưu tập mùa mới
+                </span>
+                <div className="mt-2 text-base sm:text-lg font-extrabold text-[#16324F]">
+                  Trà Ô Long Nhài Mật Ong
+                </div>
+                <p className="mt-1 text-xs text-[#33506D]">
+                  Ủ lạnh 16 giờ từ lá trà tuyển chọn & mật ong rừng tự nhiên.
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <span className="rounded-full bg-[#1F4E79] px-3 py-1 text-[10px] font-bold text-white">
+                    Sẵn file In Menu A4
+                  </span>
+                  <span className="rounded-full bg-[#EDF6FF] px-3 py-1 text-[10px] font-bold text-[#1F4E79]">
+                    Ảnh chuẩn đăng Fanpage
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-5 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-white to-[#EDF6FF] p-3.5 border border-[#BFDFFF] shadow-sm">
+                <svg viewBox="0 0 96 96" className="h-24 w-24" aria-hidden="true">
+                  <ellipse cx="48" cy="80" rx="26" ry="6" fill="#BFDFFF" />
+                  <circle cx="48" cy="44" r="32" fill="#FFF4DF" />
+                  <rect x="31" y="30" width="30" height="44" rx="10" fill="#1F4E79" />
+                  <rect x="35" y="34" width="10" height="34" rx="4" fill="#DCEEFF" fillOpacity="0.45" />
+                  <path d="M46 18L53 30" stroke="#9A6520" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+                <span className="mt-1 text-[10px] font-bold text-[#0F6A53]">
+                  Tách nền & Đổ bóng Studio
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#BFDFFF]/70 pt-2 text-[11px] text-[#4C6A87]">
+              <span>Cân sáng chân thật • Chữ tiếng Việt sắc nét</span>
+              <span>300 DPI + WebP</span>
+            </div>
+          </div>
+        ) : null}
+
+        {mode === 'video' ? (
+          <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-br from-[#16324F] via-[#1B3E62] to-[#1F4E79] p-4 sm:p-6 text-white">
+            <div className="flex items-center justify-between border-b border-white/15 pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#16324F]">
+                  <Play className="h-3 w-3 fill-current" />
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  VIDEO HOÀN CHỈNH • FULL HD 60FPS
+                </span>
+              </div>
+              <span className="rounded-full bg-[#E8F7F2] px-3 py-0.5 text-[11px] font-bold text-[#0F6A53]">
+                SAU • Nhịp mượt & Phụ đề cuốn
+              </span>
+            </div>
+
+            <div className="my-auto grid grid-cols-12 items-center gap-3 py-1">
+              <div className="col-span-7 rounded-2xl bg-white/10 p-3.5 border border-white/20">
+                <span className="text-[10px] font-bold tracking-wider text-[#BFDFFF] uppercase">
+                  Khung hình đã cân màu Cinema
+                </span>
+                <p className="mt-1.5 rounded-xl bg-black/35 px-3 py-2 text-xs sm:text-sm font-bold text-[#FFF4DF] border border-white/15">
+                  “3 điểm khác biệt giúp góc làm việc của bạn gọn gàng ngay hôm nay”
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] text-[#DCEEFF]">
+                  <span className="rounded bg-white/15 px-2 py-0.5">✓ Đã lọc ồn giọng nói</span>
+                  <span className="rounded bg-white/15 px-2 py-0.5">✓ Chuyển cảnh bắt nhịp nhạc</span>
+                </div>
+              </div>
+
+              <div className="col-span-5 space-y-1.5 rounded-2xl bg-black/25 p-3 border border-white/15">
+                <div className="text-[10px] font-bold text-[#BFDFFF]">Timeline dựng đa lớp</div>
+                <div className="flex gap-1">
+                  <div className="h-3 w-1/3 rounded bg-[#BFDFFF]" />
+                  <div className="h-3 w-2/5 rounded bg-[#93C7FC]" />
+                  <div className="h-3 flex-1 rounded bg-[#DCEEFF]" />
+                </div>
+                <div className="h-2.5 w-full rounded bg-[#F5D096]/80" />
+                <div className="h-2 w-4/5 rounded bg-emerald-300/75" />
+                <div className="text-[9px] text-[#DCEEFF]/80">Hình • Phụ đề • Nhạc nền cân âm</div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-white/15 pt-2 text-[11px] text-[#BFDFFF]">
+              <span>Sẵn sàng đăng TikTok, Reels, Facebook, YouTube</span>
+              <span>01:15 • MP4 H.264</span>
+            </div>
+          </div>
+        ) : null}
+
+        {mode === 'website' ? (
+          <div className="absolute inset-0 flex flex-col justify-between bg-white p-4 sm:p-6">
+            <div className="flex items-center justify-between border-b border-[#DCEEFF] pb-2.5">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="rounded-full bg-[#F5F9FC] px-3 py-0.5 text-xs font-bold text-[#1F4E79] border border-[#DCEEFF]">
+                  https://thuong-hieu-cua-ban.vn
+                </span>
+              </div>
+              <span className="rounded-full bg-[#E8F7F2] px-3 py-0.5 text-[11px] font-bold text-[#0F6A53] border border-[#B5E4D5]">
+                SAU • Website riêng chuẩn di động
+              </span>
+            </div>
+
+            <div className="my-auto grid grid-cols-12 items-center gap-4 py-1">
+              <div className="col-span-8 rounded-2xl bg-gradient-to-br from-[#EDF6FF] to-white p-4 border border-[#BFDFFF]">
+                <span className="text-[10px] font-bold text-[#1F4E79] uppercase">
+                  Giao diện Desktop & Laptop
+                </span>
+                <div className="mt-1 text-sm sm:text-base font-extrabold text-[#16324F]">
+                  Giới thiệu dịch vụ rõ ràng — Khách để lại lịch hẹn trong 30 giây
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="btn-tactile-primary rounded-full px-3 py-1 text-[10px] font-bold">
+                    Đặt lịch tư vấn ngay
+                  </span>
+                  <span className="rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-[#16324F] border border-[#DCEEFF]">
+                    Xem bảng danh mục
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-4 mx-auto w-24 rounded-2xl border-2 border-[#16324F] bg-white p-2 shadow-md">
+                <div className="mx-auto h-1 w-8 rounded-full bg-[#DCEEFF]" />
+                <div className="mt-2 h-2 w-4/5 rounded bg-[#16324F]" />
+                <div className="mt-1.5 h-10 w-full rounded-lg bg-[#DCEEFF]/80" />
+                <div className="mt-1.5 h-3 w-full rounded-full bg-[#1F4E79]" />
+                <div className="mt-1 text-center text-[8px] font-bold text-[#0F6A53]">
+                  Mượt trên 4G
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#DCEEFF] pt-2 text-[11px] text-[#4C6A87]">
+              <span>Chuẩn SEO & Open Graph • Nối thẳng Form về Email / Zalo</span>
+              <span>HTTPS Bảo mật</span>
+            </div>
+          </div>
+        ) : null}
+
         {mode === 'doc' ? (
           <div className="absolute inset-0 flex flex-col justify-between bg-white p-4 sm:p-6">
             <div className="flex items-center justify-between border-b border-[#DCEEFF] pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#1F4E79] text-[11px] font-bold text-white shadow-2xs">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#1F4E79] text-[11px] font-bold text-white">
                   01
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-[#16324F]">
@@ -102,7 +286,7 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
             </div>
 
             <div className="my-auto grid grid-cols-12 gap-3 pt-2">
-              <div className="col-span-5 rounded-xl bg-[#F5F9FC] p-3.5 border border-[#DCEEFF] shadow-[inset_0_1px_0_#FFFFFF]">
+              <div className="col-span-5 rounded-xl bg-[#F5F9FC] p-3.5 border border-[#DCEEFF]">
                 <div className="text-[11px] font-bold text-[#1F4E79]">Mục lục tự động</div>
                 <div className="mt-2 space-y-1.5 text-[11px] text-[#33506D]">
                   <div className="flex justify-between">
@@ -120,7 +304,7 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
                 </div>
               </div>
 
-              <div className="col-span-7 rounded-xl bg-[#F5F9FC] p-3.5 border border-[#DCEEFF] shadow-[inset_0_1px_0_#FFFFFF]">
+              <div className="col-span-7 rounded-xl bg-[#F5F9FC] p-3.5 border border-[#DCEEFF]">
                 <div className="flex items-center justify-between text-[11px] font-bold text-[#16324F]">
                   <span>Bảng tổng hợp đồng bộ khổ A4</span>
                   <span className="text-[#0F6A53]">Căn lề chuẩn</span>
@@ -165,13 +349,13 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
 
             <div className="my-auto grid grid-cols-3 gap-3 py-2">
               {[
-                { num: '01', title: 'Tối giản chữ trên màn chiếu', desc: 'Mỗi ý chính gói gọn trong 1 dòng dễ nhớ' },
-                { num: '02', title: 'Phân cấp thị giác rõ ràng', desc: 'Học viên ngồi cuối lớp vẫn đọc sắc nét' },
-                { num: '03', title: 'Sơ đồ hóa quy trình', desc: 'Dẫn dắt mạch nói tự nhiên, chuyên nghiệp' },
+                { num: '01', title: 'Tối giản chữ trên màn chiếu', desc: 'Mỗi ý chính gói gọn 1 dòng dễ nhớ' },
+                { num: '02', title: 'Phân cấp thị giác rõ ràng', desc: 'Ngồi cuối lớp vẫn đọc sắc nét' },
+                { num: '03', title: 'Sơ đồ hóa quy trình', desc: 'Dẫn dắt mạch nói tự nhiên' },
               ].map((card) => (
                 <div
                   key={card.num}
-                  className="rounded-2xl bg-white/12 p-3.5 border border-[#BFDFFF]/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+                  className="rounded-2xl bg-white/12 p-3.5 border border-[#BFDFFF]/30"
                 >
                   <span className="inline-block rounded-md bg-[#DCEEFF] px-2 py-0.5 text-[10px] font-extrabold text-[#16324F]">
                     {card.num}
@@ -237,12 +421,90 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
           </div>
         ) : null}
 
-        {/* ================= LỚP TRƯỚC (BÊN TRÁI — CẮT THEO %): BẢN THÔ BAN ĐẦU ================= */}
+        {/* ================= LỚP TRƯỚC (BÊN TRÁI — CẮT THEO %): TRẠNG THÁI THÔ BAN ĐẦU ================= */}
         <div
           style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
-          className="absolute inset-0 flex flex-col justify-between bg-[#EEF1F5] p-4 sm:p-6"
+          className="absolute inset-0 flex flex-col justify-between bg-[#ECEFF3] p-4 sm:p-6"
           aria-hidden="true"
         >
+          {mode === 'photo' ? (
+            <>
+              <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-2">
+                <span className="font-mono text-xs text-slate-700">IMG_4829_chup_voi.JPG</span>
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 border border-amber-300">
+                  TRƯỚC • Ngược sáng & nền lộn xộn
+                </span>
+              </div>
+              <div className="my-auto grid grid-cols-12 items-center gap-3">
+                <div className="col-span-7 rounded bg-stone-200/90 p-3.5 text-xs text-stone-700 border border-stone-300">
+                  <p className="font-semibold">Ảnh chụp vội trên bàn quầy thiếu sáng:</p>
+                  <p className="mt-1 text-[11px] text-stone-600">
+                    - Ám vàng bóng đèn tuýp, vướng ổ cắm & đồ vật thừa phía sau.
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-stone-600">
+                    - Chèn chữ bằng app nhanh nên viền cắt bị răng cưa, khó đem đi in.
+                  </p>
+                </div>
+                <div className="col-span-5 flex h-28 flex-col items-center justify-center rounded bg-stone-300/80 p-3 border border-dashed border-stone-400">
+                  <div className="h-14 w-10 rotate-3 rounded bg-stone-500/70" />
+                  <span className="mt-2 text-[10px] text-stone-700">Thiếu sáng • Lẫn nền</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-300 pt-2 text-[11px] text-slate-500">
+                <span>Chưa có bố cục thiết kế • Nhìn thiếu sức hút khi đăng bán</span>
+                <span>Ảnh thô</span>
+              </div>
+            </>
+          ) : null}
+
+          {mode === 'video' ? (
+            <>
+              <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-2">
+                <span className="font-mono text-xs text-slate-700">Thu_muc_quay_tho (24 files)</span>
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 border border-amber-300">
+                  TRƯỚC • Clip rời rạc & ồn tạp âm
+                </span>
+              </div>
+              <div className="my-auto space-y-2 font-mono text-[11px] text-slate-700">
+                <div className="rounded bg-white/85 p-2.5 border border-slate-300">
+                  VID_001.mp4 (03:42) — Đoạn đầu bấm máy rung tay, 15 giây chết chưa kịp nói...
+                </div>
+                <div className="rounded bg-white/85 p-2.5 border border-rose-200">
+                  VID_008.mp4 (02:18) — Tiếng gió quạt lấn tiếng người, thiếu phụ đề nên lướt qua dễ bỏ xem...
+                </div>
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-300 pt-2 text-[11px] text-slate-500">
+                <span>Tốn hàng giờ mở phần mềm dựng mà không biết cắt ghép từ đâu</span>
+                <span>4.2 GB thô</span>
+              </div>
+            </>
+          ) : null}
+
+          {mode === 'website' ? (
+            <>
+              <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-2">
+                <span className="text-xs font-semibold text-slate-700">
+                  Chưa có Website — Khách phải hỏi đi hỏi lại qua chat
+                </span>
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 border border-amber-300">
+                  TRƯỚC • Rời rạc & dễ trôi khách
+                </span>
+              </div>
+              <div className="my-auto space-y-2 text-xs text-slate-700">
+                <div className="w-4/5 rounded-2xl bg-white p-2.5 border border-slate-300">
+                  “Shop ơi gửi lại giúp mình bảng dịch vụ với ảnh mẫu hôm trước nhé, trôi tin mất rồi...”
+                </div>
+                <div className="ml-auto w-4/5 rounded-2xl bg-slate-200 p-2.5 border border-slate-300">
+                  Phải copy-paste giải thích thủ công từng người một, khách vào buổi khuya không ai trực dễ bỏ đi.
+                </div>
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-300 pt-2 text-[11px] text-slate-500">
+                <span>Thiếu một địa chỉ chính thức uy tín để gắn lên Bio / danh thiếp</span>
+                <span>Chưa có link</span>
+              </div>
+            </>
+          ) : null}
+
           {mode === 'doc' ? (
             <>
               <div className="flex items-center justify-between border-b border-dashed border-slate-300 pb-2">
@@ -289,12 +551,7 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
                 <p className="font-bold underline">CHUYÊN ĐỀ KỸ NĂNG SỐ TRONG GIẢNG DẠY:</p>
                 <p>
                   - Toàn bộ đoạn văn dài từ Word được dán thẳng lên một khung slide trắng duy nhất
-                  khiến cỡ chữ bị thu nhỏ lại chỉ còn 11pt, người ngồi từ hàng ghế thứ 3 trở đi khó
-                  theo dõi được đâu là ý trọng tâm cần ghi nhớ...
-                </p>
-                <p>
-                  - Không có khoảng nghỉ thị giác, màu chữ xám nhạt thiếu độ tương phản trên máy
-                  chiếu phòng học sáng đèn...
+                  khiến cỡ chữ bị thu nhỏ lại chỉ còn 11pt, người ngồi xa khó nắm bắt ý chính...
                 </p>
               </div>
               <div className="flex items-center justify-between border-t border-slate-300 pt-2 text-[11px] text-slate-500">
@@ -336,7 +593,7 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
           ) : null}
         </div>
 
-        {/* Đường ranh giới & Nút kéo 3D Tactile Sapphire Knob */}
+        {/* Đường ranh giới & Nút kéo 3D Tactile */}
         <div
           style={{ left: `${splitPercent}%` }}
           aria-hidden="true"
@@ -347,21 +604,15 @@ export const InteractiveBeforeAfterDemo: React.FC = () => {
           </div>
         </div>
 
-        {/* Input range chuẩn A11y phủ lên trên để kéo bằng chuột, chạm hoặc bàn phím */}
         <input
           type="range"
           min={10}
           max={90}
           value={splitPercent}
           onChange={(e) => setSplitPercent(Number(e.target.value))}
-          aria-label={`Thanh trượt so sánh ${currentModeInfo.label} trước và sau khi Trạm chuẩn hóa`}
+          aria-label={`Thanh trượt so sánh ${currentModeInfo.label} trước và sau khi Trạm thực hiện`}
           className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
         />
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C6A87]">
-        <span>Mẹo: Chạm giữ thanh tròn ở giữa để kéo qua lại (hoặc dùng phím mũi tên ← →).</span>
-        <span className="font-semibold text-[#1F4E79]">Sản phẩm mẫu minh họa năng lực</span>
       </div>
     </div>
   );
@@ -373,9 +624,166 @@ interface PortfolioCardArtworkProps {
 
 export const PortfolioCardArtwork: React.FC<PortfolioCardArtworkProps> = ({ variant }) => {
   switch (variant) {
+    case 'poster-creation':
+      return (
+        <div className="relative flex h-44 w-full items-center justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-br from-[#FFFDF9] via-[#EDF6FF] to-[#BFDFFF]/65 p-4">
+          <div className="w-3/5 pr-2">
+            <span className="inline-block rounded-full bg-[#FFF4DF] px-2 py-0.5 text-[9px] font-bold text-[#9A6520]">
+              Poster & Menu
+            </span>
+            <div className="mt-1.5 text-sm font-extrabold text-[#16324F]">
+              Bộ ảnh Món mới & Thực đơn Quầy
+            </div>
+            <div className="mt-2 flex gap-1.5">
+              <span className="rounded bg-white px-2 py-0.5 text-[9px] font-semibold text-[#1F4E79] border border-[#DCEEFF]">
+                Tách nền sạch
+              </span>
+              <span className="rounded bg-[#1F4E79] px-2 py-0.5 text-[9px] font-bold text-white">
+                Chuẩn in CMYK
+              </span>
+            </div>
+          </div>
+          <div className="relative flex h-28 w-24 shrink-0 flex-col items-center justify-center rounded-2xl bg-white p-2 shadow-md border border-[#BFDFFF]">
+            <div className="h-14 w-14 rounded-full bg-gradient-to-tr from-[#DCEEFF] to-[#FFF4DF] flex items-center justify-center">
+              <ImagePlus className="h-6 w-6 text-[#1F4E79]" aria-hidden="true" />
+            </div>
+            <span className="mt-1.5 text-[9px] font-bold text-[#0F6A53]">Ánh sáng Studio</span>
+          </div>
+        </div>
+      );
+
+    case 'photo-composite':
+      return (
+        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-tr from-[#F5F9FC] via-white to-[#FFF7E8] p-4">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF6FF] px-2.5 py-0.5 text-[10px] font-bold text-[#1F4E79]">
+              <Users className="h-3 w-3" /> Ghép ảnh tự nhiên
+            </span>
+            <span className="text-[10px] font-semibold text-[#9A6520]">Phục chế & Cân màu</span>
+          </div>
+          <div className="my-auto flex items-center justify-center gap-2">
+            <div className="rounded-xl bg-slate-100 px-3 py-2 text-center border border-dashed border-slate-300">
+              <div className="text-[10px] font-semibold text-slate-600">2 ảnh chụp rời</div>
+              <div className="text-[9px] text-slate-400">Lệch sáng & màu</div>
+            </div>
+            <span className="text-xs font-bold text-[#1F4E79]">→</span>
+            <div className="rounded-xl bg-[#EDF6FF] px-3.5 py-2 text-center border border-[#BFDFFF] shadow-2xs">
+              <div className="text-[10px] font-extrabold text-[#16324F]">1 khung hình chung</div>
+              <div className="text-[9px] font-semibold text-[#0F6A53]">Hài hòa tông ấm</div>
+            </div>
+          </div>
+          <div className="text-[10px] text-[#4C6A87]">
+            Giữ thần thái tự nhiên • Độ phân giải cao để rửa khung lớn
+          </div>
+        </div>
+      );
+
+    case 'video-reel':
+      return (
+        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-br from-[#16324F] to-[#1F4E79] p-4 text-white">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold">
+              <Play className="h-3 w-3 fill-current" /> Reels / TikTok / Full HD
+            </span>
+            <span className="text-[10px] text-[#FFF4DF] font-semibold">60fps Mượt</span>
+          </div>
+          <div className="mx-auto my-1 rounded-xl bg-black/30 px-3 py-1.5 text-center text-[11px] font-semibold text-[#FFF4DF] border border-white/15">
+            “Phụ đề tiếng Việt bắt nhịp + Chuyển cảnh cuốn hút”
+          </div>
+          <div className="space-y-1">
+            <div className="flex gap-1">
+              <div className="h-2.5 w-1/3 rounded bg-[#BFDFFF]" />
+              <div className="h-2.5 w-2/5 rounded bg-[#DCEEFF]" />
+              <div className="h-2.5 flex-1 rounded bg-[#F5D096]" />
+            </div>
+            <div className="h-1.5 w-full rounded bg-white/25" />
+          </div>
+        </div>
+      );
+
+    case 'ai-video-visual':
+      return (
+        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-tr from-[#DCEEFF] via-[#FFFDF9] to-white p-4">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#1F4E79] border border-[#BFDFFF] shadow-2xs">
+              <Sparkles className="h-3 w-3" /> Tạo ảnh & Video AI + Hậu kỳ tay
+            </span>
+          </div>
+          <div className="grid grid-cols-12 items-center gap-2">
+            <div className="col-span-6 rounded-xl bg-white p-2.5 text-[10px] text-[#33506D] border border-[#DCEEFF]">
+              <div className="font-bold text-[#16324F]">Khóa đồng bộ màu</div>
+              <div className="mt-1">Dựng bối cảnh 3D & chuyển động mượt</div>
+            </div>
+            <div className="col-span-6 rounded-xl bg-[#1F4E79] p-2.5 text-[10px] text-white shadow-sm">
+              <div className="font-bold">Kiểm duyệt thủ công</div>
+              <div className="mt-1 text-[#DCEEFF]">Không lỗi nét • Chữ Việt sắc sảo</div>
+            </div>
+          </div>
+          <div className="text-[10px] font-medium text-[#4C6A87]">
+            Giải pháp tiết kiệm chi phí studio cho chiến dịch mới
+          </div>
+        </div>
+      );
+
+    case 'web-landing':
+      return (
+        <div className="flex h-44 w-full flex-col overflow-hidden rounded-2xl border border-[#DCEEFF] bg-[#F5F9FC]">
+          <div className="flex items-center gap-1.5 border-b border-[#DCEEFF] bg-white px-3 py-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="h-2 w-2 rounded-full bg-[#BFDFFF]" />
+            <span className="ml-1.5 rounded bg-[#F5F9FC] px-2 py-0.5 text-[9px] font-bold text-[#1F4E79]">
+              https://dich-vu-chuyen-nghiep.vn
+            </span>
+          </div>
+          <div className="flex flex-1 items-center justify-between gap-3 p-3.5">
+            <div className="space-y-1.5 flex-1">
+              <span className="text-[9px] font-bold text-[#9A6520] uppercase">Landing Page</span>
+              <div className="h-2.5 w-4/5 rounded bg-[#16324F]" />
+              <div className="h-2 w-full rounded bg-[#BFDFFF]" />
+              <div className="btn-tactile-primary mt-2 inline-block rounded-full px-2.5 py-1 text-[9px] font-bold">
+                Nhận khách tự động 24/7
+              </div>
+            </div>
+            <div className="h-24 w-14 shrink-0 rounded-xl border-2 border-[#1F4E79] bg-white p-1.5 shadow-sm">
+              <div className="h-1.5 w-full rounded bg-[#16324F]" />
+              <div className="mt-1.5 h-8 w-full rounded bg-[#DCEEFF]" />
+              <div className="mt-1.5 h-2.5 w-full rounded-full bg-[#1F4E79]" />
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'web-portfolio':
+      return (
+        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-b from-white to-[#EDF6FF] p-4">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#16324F] px-2.5 py-0.5 text-[9px] font-bold text-white">
+              <Globe className="h-3 w-3" /> Web Portfolio & Bio Shop
+            </span>
+            <span className="text-[10px] font-semibold text-[#0F6A53]">0đ phí máy chủ</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 my-auto pt-2">
+            <div className="col-span-1 rounded-xl bg-white p-2 border border-[#DCEEFF] text-center">
+              <div className="mx-auto h-7 w-7 rounded-full bg-[#DCEEFF]" />
+              <div className="mt-1.5 h-1.5 w-full rounded bg-[#16324F]" />
+            </div>
+            <div className="col-span-2 rounded-xl bg-white p-2.5 border border-[#DCEEFF] space-y-1.5">
+              <div className="text-[10px] font-extrabold text-[#16324F]">Hồ sơ dự án & Menu</div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <div className="h-6 rounded bg-[#EDF6FF] border border-[#BFDFFF]" />
+                <div className="h-6 rounded bg-[#FFF4DF] border border-[#EFE2CA]" />
+              </div>
+            </div>
+          </div>
+          <div className="text-[10px] text-[#4C6A87]">
+            Gắn gọn trên Bio Facebook / Zalo / CV • Chạm là liên hệ
+          </div>
+        </div>
+      );
+
     case 'before-after-doc':
       return (
-        <div className="grid h-44 w-full grid-cols-2 overflow-hidden rounded-2xl border border-[#DCEEFF] bg-[#F5F9FC] shadow-[inset_0_1px_2px_rgba(22,50,79,0.04)]">
+        <div className="grid h-44 w-full grid-cols-2 overflow-hidden rounded-2xl border border-[#DCEEFF] bg-[#F5F9FC]">
           <div className="flex flex-col justify-between bg-slate-100 p-3.5 border-r border-dashed border-slate-300">
             <span className="w-fit rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
               Trước
@@ -403,38 +811,6 @@ export const PortfolioCardArtwork: React.FC<PortfolioCardArtworkProps> = ({ vari
         </div>
       );
 
-    case 'photo-retouch':
-      return (
-        <div className="relative flex h-44 w-full items-center justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-br from-[#F5F9FC] via-[#DCEEFF]/75 to-[#BFDFFF]/65 p-4">
-          <div className="w-1/2 pr-2">
-            <div className="rounded-xl bg-white p-2.5 shadow-sm border border-[#DCEEFF]">
-              <div className="text-[10px] font-bold text-[#1F4E79] uppercase">Thực đơn mùa mới</div>
-              <div className="mt-1 text-xs font-bold text-[#16324F]">Trà Hoa Cúc Mật Ong</div>
-              <div className="mt-2 space-y-1">
-                <div className="h-1.5 w-full rounded bg-[#DCEEFF]" />
-                <div className="h-1.5 w-3/4 rounded bg-[#DCEEFF]" />
-              </div>
-            </div>
-          </div>
-          <div className="relative flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-md border border-[#BFDFFF]">
-            <svg viewBox="0 0 80 80" className="h-full w-full" aria-hidden="true">
-              <circle cx="40" cy="42" r="28" fill="#DCEEFF" />
-              <rect x="25" y="34" width="26" height="24" rx="6" fill="#1F4E79" />
-              <path
-                d="M51 39H55C57.8 39 60 41.2 60 44C60 46.8 57.8 49 55 49H51"
-                stroke="#1F4E79"
-                strokeWidth="3.5"
-              />
-              <path d="M32 27C32 23 35 21 35 18" stroke="#4C6A87" strokeWidth="2" strokeLinecap="round" />
-              <path d="M40 27C40 23 43 21 43 18" stroke="#4C6A87" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            <span className="btn-tactile-primary absolute -top-1.5 -right-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold">
-              Cân sáng
-            </span>
-          </div>
-        </div>
-      );
-
     case 'slide-deck':
       return (
         <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-br from-[#16324F] to-[#1F4E79] p-4 text-white">
@@ -450,7 +826,7 @@ export const PortfolioCardArtwork: React.FC<PortfolioCardArtworkProps> = ({ vari
               {['01. Bối cảnh', '02. Giải pháp', '03. Ứng dụng'].map((step) => (
                 <div
                   key={step}
-                  className="rounded-xl bg-white/12 p-2 border border-[#BFDFFF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  className="rounded-xl bg-white/12 p-2 border border-[#BFDFFF]/25"
                 >
                   <div className="text-[10px] font-semibold text-[#DCEEFF]">{step}</div>
                   <div className="mt-1.5 h-1.5 w-4/5 rounded bg-[#BFDFFF]/60" />
@@ -492,80 +868,6 @@ export const PortfolioCardArtwork: React.FC<PortfolioCardArtworkProps> = ({ vari
                 className={`flex-1 rounded-t ${i === 5 ? 'bg-[#1F4E79]' : 'bg-[#BFDFFF]'}`}
               />
             ))}
-          </div>
-        </div>
-      );
-
-    case 'video-reel':
-      return (
-        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-br from-[#16324F] to-[#1F4E79] p-4 text-white">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold">
-              <Play className="h-3 w-3 fill-current" /> 01:15 Full HD
-            </span>
-            <span className="text-[10px] text-[#DCEEFF]">Phụ đề tiếng Việt</span>
-          </div>
-          <div className="mx-auto my-1 rounded-xl bg-black/25 px-3 py-1.5 text-center text-[11px] font-medium text-[#DCEEFF] border border-white/15">
-            “Mỗi khung hình nhỏ lưu lại một chặng đường đáng nhớ...”
-          </div>
-          <div className="space-y-1">
-            <div className="flex gap-1">
-              <div className="h-2.5 w-1/3 rounded bg-[#BFDFFF]" />
-              <div className="h-2.5 w-2/5 rounded bg-[#DCEEFF]" />
-              <div className="h-2.5 flex-1 rounded bg-[#BFDFFF]/75" />
-            </div>
-            <div className="h-1.5 w-full rounded bg-white/25" />
-          </div>
-        </div>
-      );
-
-    case 'ai-studio':
-      return (
-        <div className="flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DCEEFF] bg-gradient-to-tr from-[#DCEEFF] via-[#F5F9FC] to-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#1F4E79] border border-[#BFDFFF] shadow-2xs">
-              <Sparkles className="h-3 w-3" /> AI + Kiểm duyệt thủ công
-            </span>
-          </div>
-          <div className="grid grid-cols-12 items-center gap-2">
-            <div className="col-span-6 rounded-xl bg-white p-2.5 text-[10px] text-[#33506D] border border-[#DCEEFF]">
-              <div className="font-bold text-[#16324F]">Định hướng ý tưởng</div>
-              <div className="mt-1">Góc bàn đọc sách sáng sớm, tông xanh dịu ấm</div>
-            </div>
-            <div className="col-span-6 rounded-xl bg-[#1F4E79] p-2.5 text-[10px] text-white shadow-sm">
-              <div className="font-bold">Tinh chỉnh tay</div>
-              <div className="mt-1 text-[#DCEEFF]">Chuẩn nét chi tiết & đặt chữ tiếng Việt sắc sảo</div>
-            </div>
-          </div>
-          <div className="text-[10px] font-medium text-[#4C6A87]">
-            Minh bạch phạm vi sử dụng AI • Đồng nhất bảng màu thương hiệu
-          </div>
-        </div>
-      );
-
-    case 'web-landing':
-      return (
-        <div className="flex h-44 w-full flex-col overflow-hidden rounded-2xl border border-[#DCEEFF] bg-[#F5F9FC]">
-          <div className="flex items-center gap-1.5 border-b border-[#DCEEFF] bg-white px-3 py-2">
-            <span className="h-2 w-2 rounded-full bg-[#BFDFFF]" />
-            <span className="h-2 w-2 rounded-full bg-[#BFDFFF]" />
-            <span className="ml-2 rounded bg-[#F5F9FC] px-2 py-0.5 text-[9px] font-medium text-[#4C6A87]">
-              https://gioi-thieu-dich-vu.vn
-            </span>
-          </div>
-          <div className="flex flex-1 items-center justify-between gap-3 p-3.5">
-            <div className="space-y-1.5 flex-1">
-              <div className="h-2.5 w-3/4 rounded bg-[#16324F]" />
-              <div className="h-2 w-full rounded bg-[#BFDFFF]" />
-              <div className="btn-tactile-primary mt-2 inline-block rounded-full px-2.5 py-1 text-[9px] font-bold">
-                Để lại lời nhắn tư vấn
-              </div>
-            </div>
-            <div className="h-24 w-14 shrink-0 rounded-xl border-2 border-[#1F4E79] bg-white p-1.5 shadow-sm">
-              <div className="h-1.5 w-full rounded bg-[#16324F]" />
-              <div className="mt-1.5 h-8 w-full rounded bg-[#DCEEFF]" />
-              <div className="mt-1.5 h-2.5 w-full rounded-full bg-[#1F4E79]" />
-            </div>
           </div>
         </div>
       );

@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
 
   /* Official Brand Color Tokens — Healing Technology (60% Light Neutral / 25% Healing Blue / 15% Deep Tech Blue) */
   --color-healing-blue: #DCEEFF;
@@ -10,6 +11,11 @@
   --color-deep-navy: #16324F;
   --color-cloud-white: #F5F9FC;
   --color-pure-white: #FFFFFF;
+
+  /* Subtle Warm Station Lamp Accents (3% Emotional Human Warmth echoing the 3D Pavilion's inner light) */
+  --color-lamp-ivory: #FFF9EE;
+  --color-lamp-border: #EFE2CA;
+  --color-lamp-amber: #C98A3B;
 
   /* Harmonized Semantic Text & Surface Tokens (WCAG AA/AAA Contrast Verified) */
   --color-ink-primary: #16324F;
@@ -34,11 +40,10 @@
 
   body {
     overflow-x: hidden;
-    line-height: 1.65;
+    line-height: 1.7;
     text-rendering: optimizeLegibility;
   }
 
-  /* Accessible keyboard focus indicator across all interactive elements */
   :focus-visible {
     outline: 3px solid var(--color-tech-blue);
     outline-offset: 3px;
@@ -46,108 +51,106 @@
   }
 }
 
+/* Editorial Serif Accent Utility — brings human poetry & quiet luxury to key emotional phrases */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
 /* ============================================================================
-   WARM TACTILE 3D & QUIET LUXURY DESIGN SYSTEM (V1.1)
-   Matte Porcelain + Frosted Sea-Glass + Specular Rim Lighting
+   EDITORIAL QUIET LUXURY & WARM TACTILE 3D SURFACES
+   Healing Sky Blue + Matte Porcelain + Warm Station Lamp Glow
    ============================================================================ */
 
-/* Atmospheric layered porcelain-sky canvas */
+/* Hero & Sanctuary Atmospheric Canvas (Sky Blue meets subtle Warm Station Lamp light) */
 .healing-canvas-bg {
   background-color: #F5F9FC;
   background-image:
-    radial-gradient(ellipse 68% 54% at 14% 10%, rgba(220, 238, 255, 0.92) 0%, rgba(245, 249, 252, 0) 70%),
-    radial-gradient(ellipse 58% 48% at 86% 16%, rgba(191, 223, 255, 0.65) 0%, rgba(245, 249, 252, 0) 74%),
-    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 249, 252, 0.2) 70%);
+    radial-gradient(ellipse 62% 52% at 12% 12%, rgba(220, 238, 255, 0.88) 0%, rgba(245, 249, 252, 0) 72%),
+    radial-gradient(ellipse 46% 44% at 74% 34%, rgba(255, 244, 222, 0.72) 0%, rgba(245, 249, 252, 0) 68%),
+    radial-gradient(ellipse 58% 50% at 88% 14%, rgba(191, 223, 255, 0.62) 0%, rgba(245, 249, 252, 0) 74%);
+}
+
+/* Warm Fine-Art Letter Paper Surface (for "Thư ngỏ từ người giữ Trạm" & Empathy moments) */
+.editorial-letter-paper {
+  background: linear-gradient(168deg, #FFFCF6 0%, #FFFFFF 52%, #F5FAFF 100%);
+  border: 1px solid rgba(225, 213, 190, 0.75);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    0 4px 12px rgba(22, 50, 79, 0.03),
+    0 28px 60px -18px rgba(22, 50, 79, 0.09);
 }
 
 /* Frosted Floating Pill Capsule (Navbar & Floating Controls) */
 .luxury-pill-glass {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(247, 251, 255, 0.86) 100%
+    rgba(255, 255, 255, 0.93) 0%,
+    rgba(247, 251, 255, 0.88) 100%
   );
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(191, 223, 255, 0.85);
+  border: 1px solid rgba(191, 223, 255, 0.82);
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 0 rgba(220, 238, 255, 0.65),
+    inset 0 -1px 0 0 rgba(220, 238, 255, 0.55),
     0 4px 12px -2px rgba(22, 50, 79, 0.05),
-    0 18px 38px -10px rgba(31, 78, 121, 0.11);
+    0 18px 38px -10px rgba(31, 78, 121, 0.1);
 }
 
-/* 3D Beveled Matte Porcelain Card */
+/* 3D Beveled Matte Porcelain Card — Cleaner, less boxy, softer rim */
 .porcelain-3d-card {
-  background: linear-gradient(165deg, #FFFFFF 0%, #F9FCFF 62%, #F2F8FE 100%);
-  border: 1px solid rgba(191, 223, 255, 0.8);
+  background: linear-gradient(168deg, #FFFFFF 0%, #FAFCFF 68%, #F4F9FF 100%);
+  border: 1px solid rgba(205, 228, 250, 0.78);
   box-shadow:
-    /* Top specular light rim */
     inset 0 2px 0 0 rgba(255, 255, 255, 1),
-    /* Subtle bottom porcelain thickness bevel */
-    inset 0 -2.5px 0 0 rgba(191, 223, 255, 0.5),
-    /* 3-tier physical ambient + directional shadow */
-    0 2px 4px rgba(22, 50, 79, 0.03),
-    0 10px 24px -6px rgba(31, 78, 121, 0.07),
-    0 24px 48px -16px rgba(22, 50, 79, 0.09);
+    inset 0 -2px 0 0 rgba(191, 223, 255, 0.38),
+    0 2px 4px rgba(22, 50, 79, 0.025),
+    0 14px 32px -10px rgba(31, 78, 121, 0.07);
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease;
 }
 
 .porcelain-3d-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(154, 204, 255, 0.95);
+  border-color: rgba(164, 209, 252, 0.95);
   box-shadow:
     inset 0 2px 0 0 rgba(255, 255, 255, 1),
-    inset 0 -3px 0 0 rgba(173, 214, 255, 0.65),
-    0 6px 12px -2px rgba(22, 50, 79, 0.05),
-    0 20px 36px -10px rgba(31, 78, 121, 0.12),
-    0 34px 64px -18px rgba(22, 50, 79, 0.14);
+    inset 0 -2.5px 0 0 rgba(173, 214, 255, 0.55),
+    0 8px 16px -4px rgba(22, 50, 79, 0.045),
+    0 24px 48px -14px rgba(31, 78, 121, 0.12);
 }
 
-/* Deep Hero / Showcase 3D Stage Card */
+/* Deep Showcase 3D Stage Card */
 .elevated-3d-stage {
-  background: linear-gradient(160deg, #FFFFFF 0%, #F7FBFF 55%, #ECF5FF 100%);
-  border: 1px solid rgba(191, 223, 255, 0.92);
+  background: linear-gradient(165deg, #FFFFFF 0%, #F9FCFF 60%, #EFF6FF 100%);
+  border: 1px solid rgba(191, 223, 255, 0.85);
   box-shadow:
     inset 0 2px 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -3px 0 0 rgba(191, 223, 255, 0.6),
-    0 6px 14px rgba(22, 50, 79, 0.05),
-    0 24px 52px -12px rgba(31, 78, 121, 0.15),
-    0 42px 84px -24px rgba(22, 50, 79, 0.16);
+    inset 0 -2.5px 0 0 rgba(191, 223, 255, 0.48),
+    0 6px 14px rgba(22, 50, 79, 0.04),
+    0 28px 60px -16px rgba(31, 78, 121, 0.13);
 }
 
-/* Legacy utility aliases upgraded smoothly */
-.soft-card-shadow {
-  box-shadow:
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
-    inset 0 -2px 0 0 rgba(211, 230, 248, 0.55),
-    0 2px 5px rgba(22, 50, 79, 0.03),
-    0 14px 32px -8px rgba(31, 78, 121, 0.08);
-}
-
-.elevated-card-shadow {
-  box-shadow:
-    inset 0 2px 0 0 rgba(255, 255, 255, 1),
-    inset 0 -2.5px 0 0 rgba(191, 223, 255, 0.55),
-    0 4px 10px rgba(22, 50, 79, 0.05),
-    0 26px 56px -14px rgba(22, 50, 79, 0.14);
-}
-
-/* 3D Sculpted Icon Jewel Container (Frosted Clay / Ceramic Gem) */
+/* 3D Sculpted Icon Jewel Container */
 .icon-jewel-3d {
-  background: linear-gradient(145deg, #F2F9FF 0%, #DCEEFF 65%, #C9E4FF 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, #F5FAFF 0%, #DCEEFF 68%, #CBE5FF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 4px rgba(31, 78, 121, 0.12),
-    0 6px 14px -3px rgba(31, 78, 121, 0.14),
-    0 2px 4px rgba(22, 50, 79, 0.05);
+    inset 0 -2px 4px rgba(31, 78, 121, 0.1),
+    0 6px 14px -4px rgba(31, 78, 121, 0.13);
 }
 
-/* Primary 3D Tactile Capsule Button (Sapphire Tech Blue with specular dome & physical press) */
+/* Warm Lamp Dot Indicator (Simulates the comforting evening light at Trạm) */
+.lamp-dot-beacon {
+  background: radial-gradient(circle, #E59A3C 0%, #C87B20 100%);
+  box-shadow: 0 0 0 4px rgba(245, 186, 105, 0.24);
+}
+
+/* Primary 3D Tactile Capsule Button */
 .btn-tactile-primary {
   background: linear-gradient(180deg, #275E91 0%, #1F4E79 52%, #183E62 100%);
   color: #FFFFFF;
@@ -155,8 +158,8 @@
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.36),
     inset 0 -2px 0 rgba(12, 30, 48, 0.35),
-    0 4px 10px -1px rgba(31, 78, 121, 0.28),
-    0 12px 24px -6px rgba(22, 50, 79, 0.26);
+    0 4px 10px -1px rgba(31, 78, 121, 0.26),
+    0 12px 24px -6px rgba(22, 50, 79, 0.24);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
@@ -169,8 +172,8 @@
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.44),
     inset 0 -2px 0 rgba(12, 30, 48, 0.38),
-    0 8px 18px -2px rgba(31, 78, 121, 0.34),
-    0 18px 32px -8px rgba(22, 50, 79, 0.3);
+    0 8px 18px -2px rgba(31, 78, 121, 0.32),
+    0 18px 32px -8px rgba(22, 50, 79, 0.28);
 }
 
 .btn-tactile-primary:active:not(:disabled) {
@@ -182,13 +185,13 @@
 
 /* Secondary 3D Tactile Porcelain Button */
 .btn-tactile-secondary {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FF 100%);
   color: #16324F;
-  border: 1px solid #BFDFFF;
+  border: 1px solid #C5E1FD;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 0 rgba(191, 223, 255, 0.55),
-    0 3px 8px -2px rgba(31, 78, 121, 0.1);
+    inset 0 -2px 0 rgba(191, 223, 255, 0.5),
+    0 3px 8px -2px rgba(31, 78, 121, 0.08);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
@@ -196,12 +199,12 @@
 }
 
 .btn-tactile-secondary:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E6F3FF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8F4FF 100%);
   transform: translateY(-1.5px);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 0 rgba(173, 214, 255, 0.7),
-    0 8px 18px -4px rgba(31, 78, 121, 0.14);
+    inset 0 -2px 0 rgba(173, 214, 255, 0.68),
+    0 8px 18px -4px rgba(31, 78, 121, 0.13);
 }
 
 .btn-tactile-secondary:active {
@@ -210,9 +213,9 @@
 
 /* 3D Recessed Porcelain Input Well */
 .input-porcelain-well {
-  background: linear-gradient(180deg, #F4F9FE 0%, #FAFCFF 100%);
+  background: linear-gradient(180deg, #F5F9FE 0%, #FAFCFF 100%);
   box-shadow:
-    inset 0 2px 4px rgba(22, 50, 79, 0.045),
+    inset 0 2px 4px rgba(22, 50, 79, 0.04),
     0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -223,7 +226,6 @@
     0 0 0 4px rgba(191, 223, 255, 0.55);
 }
 
-/* Gentle levitation animation for 3D floating gems */
 @keyframes floatSlow {
   0%, 100% {
     transform: translate3d(0, 0px, 0);
@@ -234,14 +236,13 @@
 }
 
 .animate-float-slow {
-  animation: floatSlow 5.6s ease-in-out infinite;
+  animation: floatSlow 6s ease-in-out infinite;
 }
 
 .animate-float-delayed {
-  animation: floatSlow 6.4s ease-in-out 1.4s infinite;
+  animation: floatSlow 6.8s ease-in-out 1.6s infinite;
 }
 
-/* Respect user Reduced Motion preference globally */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

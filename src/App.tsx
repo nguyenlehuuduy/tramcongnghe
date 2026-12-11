@@ -2,7 +2,9 @@ import React, { useCallback, useState } from 'react';
 import { SERVICE_CATEGORIES } from './data/servicesData';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { FloatingContactDock } from './components/layout/FloatingContactDock';
 import { HeroSection } from './components/sections/HeroSection';
+import { EmpathyStorySection } from './components/sections/EmpathyStorySection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { ProcessSection } from './components/sections/ProcessSection';
 import { PortfolioSection } from './components/sections/PortfolioSection';
@@ -52,6 +54,9 @@ export const App: React.FC = () => {
           onSelectService={handleSelectServiceAndScroll}
         />
 
+        {/* Khúc dạo đầu đồng cảm — Nhịp thở kết nối con người trước khi nói về công cụ */}
+        <EmpathyStorySection />
+
         {/* Section 03 — Services */}
         <ServicesSection onSelectService={handleSelectServiceAndScroll} />
 
@@ -61,7 +66,7 @@ export const App: React.FC = () => {
         {/* Section 05 — Portfolio */}
         <PortfolioSection onSelectService={handleSelectServiceAndScroll} />
 
-        {/* Section 06 — About Trạm */}
+        {/* Section 06 — About Trạm (Bức thư ngỏ từ người giữ Trạm) */}
         <AboutSection />
 
         {/* Section 07 — FAQ */}
@@ -80,6 +85,9 @@ export const App: React.FC = () => {
 
       {/* Section 10 — Footer */}
       <Footer />
+
+      {/* Thanh nổi kính sương Quiet-Luxury kết nối nhanh Zalo / Messenger / Nhắn Trạm */}
+      <FloatingContactDock onNavigateToForm={scrollToRequestForm} />
     </div>
   );
 };

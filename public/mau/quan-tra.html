@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hiên Trà · Website mẫu của Trạm</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; background: #fbf4e9; color: #24422e; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid #9b542b; outline-offset: 5px; }
+    .wrap { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    .notice { padding: .55rem 0; background: #253f2e; color: #fff6e5; font-size: .875rem; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+    nav strong { font: bold 1.55rem Georgia, serif; }
+    nav a { padding: .75rem .2rem; text-underline-offset: 4px; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1rem, 5vw, 5rem); padding-bottom: 3.5rem; }
+    .hero img { border-radius: .8rem; aspect-ratio: 1.15; object-fit: cover; }
+    h1, h2 { font-family: Georgia, serif; margin: 0; line-height: 1.07; }
+    h1 { font-size: clamp(3rem, 8.5vw, 7rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    p { max-width: 44ch; }
+    .button { display: inline-block; border: 0; border-radius: .35rem; padding: .75rem 1rem; background: #254530; color: white; font: inherit; text-decoration: none; cursor: pointer; }
+    .menu { padding-block: 3rem; background: #e0e9db; }
+    .items { list-style: none; padding: 0; display: grid; gap: .7rem; max-width: 45rem; }
+    .items li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; border-bottom: 1px solid #aebeaa; }
+    .price { white-space: nowrap; }
+    footer { padding-block: 3rem; }
+    #contact-status { min-height: 1.55rem; }
+    @media (max-width: 42rem) { .hero { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="notice"><div class="wrap"><a href="/#san-pham">← Về Trạm</a> · Website minh họa cho quán trà giả lập</div></div>
+  <header class="wrap">
+    <nav aria-label="Điều hướng Hiên Trà"><strong>Hiên Trà</strong><a href="#lien-he">Giờ mở cửa &amp; liên hệ</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hien-tra-title">
+      <div>
+        <h1 id="hien-tra-title">Ghé hiên,<br>uống trà.</h1>
+        <p>Trà ô long thơm nhẹ, thêm đào chín và vài viên đá. Một ly mát dịu cho buổi chiều.</p>
+        <a href="#menu" class="button">Xem menu</a>
+      </div>
+      <img src="./tra-dao.webp" width="887" height="887" alt="Ly trà đào ô long với đá và lát đào trên nền cam nhạt">
+    </section>
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
+      <div class="wrap">
+        <h2 id="menu-heading">Menu trà</h2>
+        <ul class="items">
+          <li><span>Trà đào ô long</span><strong class="price">45.000 ₫</strong></li>
+          <li><span>Trà nhài mật ong</span><strong class="price">39.000 ₫</strong></li>
+          <li><span>Ô long cam quế</span><strong class="price">49.000 ₫</strong></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="lien-he">
+    <h2>Giờ mở cửa</h2>
+    <p>9:00 – 21:00 hằng ngày · Giờ minh họa</p>
+    <button class="button" type="button" id="contact-demo">Thử nút nhắn Zalo</button>
+    <p id="contact-status" role="status"></p>
+  </footer>
+  <script>
+    document.querySelector('#contact-demo').addEventListener('click', () => {
+      document.querySelector('#contact-status').textContent = 'Đây là luồng liên hệ minh họa. Với website của quán, nút này sẽ mở Zalo.';
+    });
+  </script>
+</body>
+</html>

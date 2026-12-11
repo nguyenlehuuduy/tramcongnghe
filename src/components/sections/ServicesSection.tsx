@@ -25,7 +25,7 @@ interface ServicesSectionProps {
 }
 
 function renderServiceIcon(iconName: ServiceCategory['iconName']) {
-  const iconClass = 'h-5 w-5 text-[#1F4E79] drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]';
+  const iconClass = 'h-4.5 w-4.5 text-[#1F4E79]';
   switch (iconName) {
     case 'FileText':
       return <FileText className={iconClass} aria-hidden="true" />;
@@ -60,42 +60,40 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty('--spotlight-x', `${x}px`);
-    e.currentTarget.style.setProperty('--spotlight-y', `${y}px`);
+    e.currentTarget.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
   };
 
   return (
     <section
       id="dich-vu"
       aria-labelledby="services-heading"
-      className="relative bg-white py-20 sm:py-26 border-t border-[#DCEEFF]/70"
+      className="relative bg-[#F5F9FC] py-18 sm:py-24 border-t border-[#DCEEFF]/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Phần mở đầu phân khu bất đối xứng nhẹ nhàng */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDFFF] bg-[#EDF6FF] px-3.5 py-1 text-xs font-bold tracking-wider text-[#1F4E79] uppercase shadow-[inset_0_1px_0_#FFFFFF]">
-              Danh mục hỗ trợ theo yêu cầu
-            </span>
+            <p className="text-xs font-bold tracking-[0.16em] text-[#1F4E79] uppercase">
+              10 nhóm dịch vụ theo yêu cầu
+            </p>
             <h2
               id="services-heading"
-              className="mt-3.5 text-2xl font-extrabold tracking-tight text-[#16324F] sm:text-3xl lg:text-4xl"
+              className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#16324F] sm:text-4xl"
             >
-              Hôm nay, Trạm có thể giúp gì cho bạn?
+              Hôm nay, Trạm có thể{' '}
+              <span className="font-editorial italic font-normal text-[#1F4E79]">
+                giúp gì cho bạn?
+              </span>
             </h2>
-            <p className="mt-3 text-base text-[#33506D]">
-              Chọn nhóm công việc gần nhất với điều bạn đang cần. Trạm sẽ tự động chọn sẵn mục đó và
-              gợi ý câu mẫu ở biểu mẫu bên dưới để bạn nhắn nhanh hơn.
+            <p className="mt-2.5 text-sm sm:text-base text-[#33506D]">
+              Chạm vào thẻ phù hợp để chọn nhanh và chuyển thẳng xuống phần mô tả yêu cầu.
             </p>
           </div>
 
-          {/* Khay lọc nhóm dịch vụ dạng Tactile 3D Pill Tray */}
           <div
             role="tablist"
             aria-label="Lọc danh mục dịch vụ theo nhóm nhu cầu"
-            className="inline-flex flex-wrap gap-1.5 rounded-3xl bg-[#F5F9FC] p-1.5 border border-[#DCEEFF] shadow-[inset_0_1.5px_3px_rgba(22,50,79,0.04)]"
+            className="inline-flex flex-wrap gap-1 rounded-full bg-white/90 p-1 border border-[#DCEEFF] shadow-2xs"
           >
             {SERVICE_FILTER_TABS.map((tab) => {
               const isSelected = activeGroup === tab.id;
@@ -106,7 +104,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveGroup(tab.id)}
-                  className={`relative min-h-10 cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`relative min-h-9.5 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     isSelected ? 'text-white' : 'text-[#33506D] hover:text-[#16324F]'
                   }`}
                 >
@@ -125,98 +123,118 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
         </div>
 
-        {/* Lưới danh mục dịch vụ chất liệu 3D Porcelain + Specular Cursor Spotlight */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* HỆ THỐNG COMPACT FLASHCARDS: Gọn gàng, lướt nhanh trong 1 tầm mắt, không kéo dài lê thê */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleServices.map((service) => {
             const isOpenEndedCard = service.id === 'nhu-cau-cong-nghe-khac';
+            const compactTags = service.quickPrompts.map((q) => q.label);
+
+            if (isOpenEndedCard) {
+              return (
+                <article
+                  key={service.id}
+                  onClick={() => onSelectService(service.title, service.customerPromptHint)}
+                  className="editorial-letter-paper group cursor-pointer sm:col-span-2 lg:col-span-3 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                    <div className="flex items-start gap-3.5 sm:items-center">
+                      <div className="icon-jewel-3d inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+                        {renderServiceIcon(service.iconName)}
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-editorial italic text-sm text-[#9A6520]">10.</span>
+                          <h3 className="text-base font-extrabold text-[#16324F] group-hover:text-[#1F4E79]">
+                            {service.title}
+                          </h3>
+                          <span className="rounded-full bg-[#FFF4DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A6520]">
+                            Chưa rõ tên công cụ? Cứ nhắn Trạm
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs sm:text-sm text-[#33506D]">
+                          {service.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectService(service.title, service.customerPromptHint);
+                      }}
+                      className="btn-tactile-primary shrink-0 cursor-pointer inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-bold"
+                    >
+                      <span>Kể việc riêng của bạn</span>
+                      <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </article>
+              );
+            }
 
             return (
               <article
                 key={service.id}
                 onMouseMove={handleCardMouseMove}
-                className={`porcelain-3d-card group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-6 sm:p-7 ${
-                  isOpenEndedCard
-                    ? 'md:col-span-2 lg:col-span-3 !bg-gradient-to-br !from-[#EAF4FF] !via-[#F5FAFF] !to-white'
-                    : ''
-                }`}
+                onClick={() => onSelectService(service.title, service.customerPromptHint)}
+                className="porcelain-3d-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-4.5 sm:p-5"
               >
-                {/* Ánh sáng phản quang dịu theo con trỏ chuột (Cursor Specular Glow) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
                     background:
-                      'radial-gradient(360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%), rgba(191, 223, 255, 0.34), transparent 70%)',
+                      'radial-gradient(260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%), rgba(220, 238, 255, 0.55), transparent 72%)',
                   }}
                 />
 
-                <div
-                  className={`relative z-10 ${
-                    isOpenEndedCard ? 'lg:flex lg:items-start lg:justify-between lg:gap-12' : ''
-                  }`}
-                >
-                  <div className={isOpenEndedCard ? 'lg:max-w-xl' : ''}>
-                    <div className="flex items-center justify-between gap-3">
-                      {/* Viên ngọc biểu tượng 3D (3D Sculpted Ceramic Jewel) */}
-                      <div className="icon-jewel-3d inline-flex h-13 w-13 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                <div className="relative z-10">
+                  {/* Hàng ngang gọn: Icon + Số thứ tự + Tiêu đề + Mũi tên hành động trên cùng 1 trục */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="icon-jewel-3d inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105">
                         {renderServiceIcon(service.iconName)}
                       </div>
-                      <span className="rounded-full border border-[#DCEEFF] bg-white/90 px-2.5 py-0.5 text-[11px] font-bold tracking-widest text-[#4C6A87] shadow-[inset_0_1px_0_#FFFFFF]">
-                        {service.order}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-[10px] font-bold tracking-wider text-[#4C6A87] uppercase">
+                          Mục {service.order}
+                        </span>
+                        <h3 className="truncate text-sm sm:text-[0.98rem] font-extrabold text-[#16324F] transition-colors group-hover:text-[#1F4E79]">
+                          {service.title}
+                        </h3>
+                      </div>
                     </div>
 
-                    <h3 className="mt-5 text-lg font-extrabold text-[#16324F] transition-colors group-hover:text-[#1F4E79]">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-[#33506D]">
-                      {service.description}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectService(service.title, service.customerPromptHint);
+                      }}
+                      aria-label={`Nhờ Trạm hỗ trợ về ${service.title}`}
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F7FD] text-[#1F4E79] transition-all group-hover:bg-[#1F4E79] group-hover:text-white"
+                    >
+                      <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
                   </div>
 
-                  {/* Ví dụ công việc cụ thể */}
-                  <div
-                    className={
-                      isOpenEndedCard
-                        ? 'mt-5 lg:mt-0 lg:flex-1 rounded-2xl bg-white/80 p-4 border border-[#DCEEFF]/90 shadow-[inset_0_1px_0_#FFFFFF]'
-                        : 'mt-5 rounded-2xl bg-[#F5F9FC]/90 p-3.5 border border-[#DCEEFF]/80'
-                    }
-                  >
-                    <p className="text-[11px] font-bold tracking-wide text-[#4C6A87] uppercase">
-                      Ví dụ thường gặp
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {service.examples.map((example) => (
-                        <li
-                          key={example}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-[#16324F]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F4E79]"
-                          />
-                          <span>{example}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {/* Mô tả cô đọng 2 dòng dễ quét mắt */}
+                  <p className="mt-3 line-clamp-2 text-xs sm:text-[13px] leading-relaxed text-[#33506D]">
+                    {service.description}
+                  </p>
                 </div>
 
-                {/* Nút chọn nhanh Tactile cuộn xuống biểu mẫu & điền sẵn nhóm dịch vụ */}
-                <div className="relative z-10 mt-6 pt-4 border-t border-[#DCEEFF]/80">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.title, service.customerPromptHint)}
-                    aria-label={`Nhờ Trạm hỗ trợ về ${service.title}`}
-                    className="btn-tactile-secondary cursor-pointer inline-flex min-h-10.5 w-full items-center justify-between rounded-xl px-4 py-2 text-sm font-bold text-[#1F4E79] group-hover:text-[#16324F]"
-                  >
-                    <span>Nhờ Trạm việc này</span>
-                    <ArrowDownRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </button>
+                {/* Dải Chip ví dụ ngắn gọn thay vì danh sách 3 câu dài lê thê */}
+                <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5 border-t border-[#EAF2FA] pt-3">
+                  {compactTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-[#F4F9FE] px-2 py-0.5 text-[11px] font-medium text-[#33506D] border border-[#DCEEFF]/90 transition-colors group-hover:border-[#BFDFFF] group-hover:bg-[#EAF4FF] group-hover:text-[#16324F]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </article>
             );

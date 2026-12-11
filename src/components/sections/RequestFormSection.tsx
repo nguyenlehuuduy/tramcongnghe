@@ -294,51 +294,50 @@ export const RequestFormSection: React.FC<RequestFormSectionProps> = ({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Cột trái: Hướng dẫn nhẹ nhàng & Cam kết không thu file nhạy cảm */}
-          <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDFFF] bg-white px-3.5 py-1 text-xs font-bold tracking-wider text-[#1F4E79] uppercase shadow-2xs">
-              Gửi lời nhắn cho Trạm
-            </span>
+          {/* Cột trái: Lời mời mở thoáng ấm áp (Không chồng hộp lên nhau) */}
+          <div className="lg:col-span-5 lg:pt-4">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="lamp-dot-beacon h-2 w-2 rounded-full" aria-hidden="true" />
+              <span className="text-xs font-bold tracking-[0.16em] text-[#1F4E79] uppercase">
+                Gửi lời nhắn cho Trạm
+              </span>
+            </div>
+
             <h2
               id="request-form-heading"
-              className="mt-3.5 text-2xl font-extrabold tracking-tight text-[#16324F] sm:text-3xl lg:text-4xl"
+              className="mt-3.5 text-3xl font-extrabold tracking-tight text-[#16324F] sm:text-4xl"
             >
-              Ghé Trạm nhé!
+              Ghé Trạm{' '}
+              <span className="font-editorial italic font-normal text-[#1F4E79]">nhé!</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#33506D]">
+
+            <p className="mt-4 text-base leading-[1.8] text-[#33506D]">
               Chia sẻ điều bạn cần. Trạm sẽ xem xét, tư vấn và liên hệ lại với bạn.
             </p>
 
-            <div className="mt-8 space-y-4">
-              <div className="porcelain-3d-card rounded-3xl p-5 sm:p-6">
-                <div className="flex items-center gap-2.5 text-sm font-bold text-[#16324F]">
-                  <span className="icon-jewel-3d inline-flex h-9 w-9 items-center justify-center rounded-xl">
-                    <Sparkles className="h-4 w-4 text-[#1F4E79]" aria-hidden="true" />
-                  </span>
-                  <span>Mẹo nhỏ khi nhắn cho Trạm</span>
-                </div>
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#33506D]">
-                  Bạn cứ viết tự nhiên như đang kể chuyện: hiện tại bạn đang có gì (bản nháp, hình
-                  chụp, ý tưởng...) và bạn muốn kết quả cuối cùng trông như thế nào. Hoặc chạm vào{' '}
-                  <strong className="font-semibold text-[#16324F]">các câu gợi ý sẵn</strong> bên
-                  cạnh để điền nhanh!
+            <blockquote className="mt-7 border-l-2 border-[#C98A3B]/60 pl-5 font-editorial italic text-lg leading-relaxed text-[#16324F]">
+              “Bạn cứ viết tự nhiên như kể lại một việc đang vướng: hiện bạn đang có sẵn thứ gì, và
+              bạn mong kết quả cuối cùng trông ra sao. Thế là đủ để Trạm bắt đầu giúp bạn rồi.”
+            </blockquote>
+
+            <div className="mt-8 space-y-5 border-t border-[#D3E6F8] pt-6 text-sm leading-relaxed text-[#33506D]">
+              <div className="flex items-start gap-3">
+                <Sparkles className="mt-1 h-4 w-4 shrink-0 text-[#1F4E79]" aria-hidden="true" />
+                <p>
+                  <strong className="font-bold text-[#16324F]">Bí chữ khi bắt đầu?</strong> Bạn chỉ
+                  cần chạm vào một trong ba câu gợi ý sẵn ngay bên cạnh để có khung lời nhắn chỉ
+                  trong 1 giây.
                 </p>
               </div>
 
-              <div className="porcelain-3d-card rounded-3xl p-5 sm:p-6">
-                <div className="flex items-center gap-2.5 text-sm font-bold text-[#16324F]">
-                  <span className="icon-jewel-3d inline-flex h-9 w-9 items-center justify-center rounded-xl">
-                    <FileLock2 className="h-4 w-4 text-[#1F4E79]" aria-hidden="true" />
-                  </span>
-                  <span>An toàn cho tài liệu riêng của bạn</span>
-                </div>
-                <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#33506D]">
-                  Ở bước đầu tiên này, Trạm{' '}
-                  <strong className="font-semibold text-[#16324F]">
-                    chưa yêu cầu tải lên tệp đính kèm
+              <div className="flex items-start gap-3">
+                <FileLock2 className="mt-1 h-4 w-4 shrink-0 text-[#1F4E79]" aria-hidden="true" />
+                <p>
+                  <strong className="font-bold text-[#16324F]">
+                    Chưa cần đính kèm tệp nhạy cảm:
                   </strong>{' '}
-                  để bảo vệ dữ liệu của bạn. Sau khi Trạm liên hệ tư vấn và hai bên thống nhất, bạn
-                  mới gửi file qua kênh trao đổi riêng.
+                  Để giữ an toàn cho dữ liệu riêng của bạn, bạn chỉ gửi file công việc sau khi Trạm
+                  đã liên hệ tư vấn và thống nhất kênh trao đổi.
                 </p>
               </div>
             </div>

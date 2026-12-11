@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDownRight, CheckCircle2, Eye, Info, X } from 'lucide-react';
+import { ArrowDownRight, CheckCircle2, Eye, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   PORTFOLIO_FILTERS,
@@ -37,35 +37,27 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectServ
     <section
       id="san-pham"
       aria-labelledby="portfolio-heading"
-      className="bg-white py-20 sm:py-26 border-t border-[#DCEEFF]"
+      className="bg-[#F5F9FC] py-22 sm:py-28 border-t border-[#DCEEFF]/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full border border-[#BFDFFF] bg-[#EDF6FF] px-3.5 py-1 text-xs font-bold tracking-wider text-[#1F4E79] uppercase shadow-[inset_0_1px_0_#FFFFFF]">
+          <p className="text-xs font-bold tracking-[0.16em] text-[#1F4E79] uppercase">
             Sản phẩm & Tình huống minh họa
-          </span>
+          </p>
           <h2
             id="portfolio-heading"
-            className="mt-3.5 text-2xl font-extrabold tracking-tight text-[#16324F] sm:text-3xl lg:text-4xl"
+            className="mt-3 text-2xl font-extrabold tracking-tight text-[#16324F] sm:text-4xl"
           >
-            Những việc Trạm đã làm.
-          </h2>
-          <p className="mt-3 text-base text-[#33506D]">
-            Dưới đây là các sản phẩm mẫu minh họa năng lực thực hiện của Trạm theo từng nhóm nhu cầu,
-            giúp bạn dễ hình dung kết quả bàn giao thực tế.
-          </p>
-
-          <div className="mt-4 inline-flex items-start gap-2.5 rounded-2xl bg-[#F5F9FC] px-4 py-3 text-xs leading-relaxed text-[#4C6A87] border border-[#DCEEFF] shadow-[inset_0_1px_0_#FFFFFF]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4E79]" aria-hidden="true" />
-            <span>
-              <strong className="font-semibold text-[#16324F]">Minh bạch danh mục mẫu:</strong> Để
-              tôn trọng quyền riêng tư của khách hàng, các dự án dưới đây là{' '}
-              <strong className="font-semibold text-[#16324F]">
-                bản dựng minh họa (Demo Project)
-              </strong>{' '}
-              mô phỏng những bài toán thực tế tại Trạm.
+            Những việc{' '}
+            <span className="font-editorial italic font-normal text-[#1F4E79]">
+              Trạm đã làm.
             </span>
-          </div>
+          </h2>
+          <p className="mt-3.5 text-base leading-[1.8] text-[#33506D]">
+            Mỗi sản phẩm dưới đây là một bản dựng minh họa (Demo Project) mô phỏng những bài toán
+            đời thường mà Trạm thực hiện — vừa giúp bạn dễ hình dung kết quả bàn giao, vừa giữ trọn
+            nguyên tắc tuyệt đối không đem tài liệu riêng của khách ra trưng bày.
+          </p>
         </div>
 
         {/* Sân khấu kéo Trước & Sau 3 chủ đề */}
