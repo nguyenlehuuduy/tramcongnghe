@@ -88,8 +88,8 @@ export const SITE_CONFIG = {
   },
   navigation: [
     { label: 'Trang chủ', href: '#trang-chu', sectionId: 'trang-chu' },
+    { label: 'Sản phẩm mẫu', href: '#san-pham', sectionId: 'san-pham' },
     { label: 'Dịch vụ', href: '#dich-vu', sectionId: 'dich-vu' },
-    { label: 'Sản phẩm', href: '#san-pham', sectionId: 'san-pham' },
     { label: 'Về Trạm', href: '#ve-tram', sectionId: 've-tram' },
     { label: 'Liên hệ', href: '#lien-he', sectionId: 'lien-he' },
   ] satisfies NavItem[],
